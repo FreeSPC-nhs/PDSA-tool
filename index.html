@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDSA Ramp Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>PDSA Ramp Tool</h1>
+    <div class="topbar-actions">
+      <button id="btnNewRamp">New ramp</button>
+      <button id="btnExport">Export JSON</button>
+      <label class="file-btn">
+        Import JSON
+        <input id="fileImport" type="file" accept="application/json" hidden />
+      </label>
+      <button id="btnClear">Clear browser data</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Ramps</h2>
+      <ul id="rampList" class="list"></ul>
+    </aside>
+
+    <section class="content">
+      <div class="panel">
+        <h2>Ramp setup</h2>
+        <div class="grid">
+          <label>Title<input id="rTitle" /></label>
+          <label>Hypothesis<textarea id="rHypothesis"></textarea></label>
+          <label>Prediction<textarea id="rPrediction"></textarea></label>
+          <label>Measures (one per line: name | definition | target)
+            <textarea id="rMeasures" placeholder="Avg wait | minutes | ≤20"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <h2>Cycles</h2>
+          <button id="btnAddCycle">Add next cycle</button>
+        </div>
+        <div id="cycleList" class="cycle-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <h2>Ramp visual</h2>
+          <div class="row">
+            <button id="btnRender">Render</button>
+            <button id="btnDownloadSvg">Download SVG</button>
+          </div>
+        </div>
+        <div id="vizWrap" class="viz-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
